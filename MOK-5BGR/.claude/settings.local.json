@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir:*)",
+      "Bash(if exist build_output.txt type build_output.txt)"
+    ]
+  }
+}

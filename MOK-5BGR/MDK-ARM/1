@@ -1,0 +1,120 @@
+/******************************************************************************
+ * @file    solenoid_valve.c
+ * @brief   Solenoid Valve Control Module Implementation
+ * @details Implements solenoid valve control with PWM, error detection, and
+ *          inter-MCU communication for gas flow regulation
+ * @note    Most functions are currently commented out/disabled
+ ******************************************************************************/
+#include "config.h"
+
+/* Global Variables */
+u16 Valve_Time=0;              /* Valve error detection timer counter */
+
+/**
+ * @brief Open valve (internal function)
+ * @details Sets valve control enable flag and notifies MCU2 to open valve
+ */
+void Valve_Open(void)
+{
+	/* Currently disabled */
+	/* Would set enable flag and control GPIO to notify MCU2 to open valve */
+//	VALVE_CONTROL_EN=1;
+//	VALVE_CONTROL_GPIO_H;		/* Notify MCU2 to open valve */
+}
+
+/**
+ * @brief Close valve (internal function)
+ * @details Clears valve control enable flag and notifies MCU2 to close valve
+ */
+void Valve_Close(void)
+{
+	/* Currently disabled */
+	/* Would clear enable flag and control GPIO to notify MCU2 to close valve */
+//	VALVE_CONTROL_EN=0;
+//	VALVE_CONTROL_GPIO_L;		/* Notify MCU2 to close valve */
+}
+
+/**
+ * @brief Control solenoid valve PWM
+ * @param en: Enable flag (1=enable PWM output, 0=disable PWM output)
+ * @details Controls valve PWM at 90% duty cycle when enabled
+ */
+void valve_pwm_control(u8 en)
+{
+	/* Currently disabled */
+	/* Original implementation:
+	 * - If enabled: set timer PWM to 90% duty cycle
+	 * - If disabled: set timer PWM to 0%
+	 */
+//	if(en)
+//	{
+//		__HAL_TIM_SetCompare(&htim1, TIM_CHANNEL_4, 90);  /* 90% duty cycle */
+//	}
+//	else
+//	{
+//		__HAL_TIM_SetCompare(&htim1, TIM_CHANNEL_4, 0);   /* 0% duty cycle (off) */
+//	}
+}
+
+/**
+ * @brief Turn on MCU1 controlled valve
+ * @details Opens valve, enables PWM control, and performs error detection
+ */
+void mcu1_valve_on(void)
+{
+	/* Currently disabled */
+	/* Original implementation:
+	 * - Call Valve_Open() to notify MCU2
+	 * - Enable valve PWM control
+	 * - Run valve error detection
+	 */
+//	Valve_Open();                 /* Open valve */
+//	valve_pwm_control(1);         /* Enable valve PWM control */
+//	valve_Err_Detect();           /* Check for valve errors */
+}
+
+/**
+ * @brief Turn off MCU1 controlled valve
+ * @details Closes valve and disables PWM control
+ */
+void mcu1_valve_off(void)
+{
+	/* Currently disabled */
+	/* Original implementation:
+	 * - Notify MCU2 to close valve
+	 * - Disable valve PWM control
+	 */
+//	Valve_Close();                /* Notify MCU2 to close valve */
+//	valve_pwm_control(0);         /* Disable valve PWM control */
+}
+
+/**
+ * @brief Valve error detection function
+ * @details Monitors valve feedback voltage during startup to detect failures
+ *          Increments error timer if voltage is too low (valve may be stuck)
+ */
+void valve_Err_Detect(void)
+{
+	/* Currently disabled */
+	/* Original implementation:
+	 * - Read valve feedback voltage from ADC
+	 * - Convert to actual voltage (0-3.3V range)
+	 * - During startup:
+	 *   - If voltage < 1.0V: increment error timer (valve may be stuck closed)
+	 *   - If voltage >= 1.0V: reset error timer (valve is working)
+	 * - Error timer can be used to trigger error state if threshold exceeded
+	 */
+//	static u32 Valve_Vol=0;
+//	if(work_process==start_up)                    /* Only check during startup */
+//	{
+//		Valve_Vol=10*330*adc_value[0]/4096;       /* Read and convert ADC value */
+//		if(Valve_Vol<10)                          /* Voltage < 1.0V */
+//		{
+//			Valve_Time++;                         /* Increment error counter */
+//		}
+//		else                                      /* Voltage OK */
+//		{
+//			Valve_Time=0;                         /* Reset error counter */
+//		}
+//	}
+}

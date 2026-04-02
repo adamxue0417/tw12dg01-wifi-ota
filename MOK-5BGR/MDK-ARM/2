@@ -1,0 +1,287 @@
+/******************************************************************************
+ * @file    adjust_valve.c
+ * @brief   Adjustable Valve Motor Control Module Implementation
+ * @details Implements motorized valve control with position tracking, limit
+ *          detection, and bidirectional movement for gas flow regulation
+ * @note    Most hardware control functions are currently commented out
+ ******************************************************************************/
+#include "config.h"
+
+/* Static Variables */
+static u8 t = 0;               /* PWM timing counter */
+
+/* Global Variables */
+u8 DierctorFlag=0;             /* Direction flag (1=clockwise, 0=counter-clockwise) */
+
+/**
+ * @brief Control valve motor PWM channel 1 (typically counter-clockwise)
+ * @param pwm_duty: PWM duty cycle (0-10, where 10=100%)
+ * @details Currently disabled - would generate PWM on channel 1
+ */
+void adjust_valve_pwm1_control(u8 pwm_duty)
+{
+	/* Currently disabled */
+	/* Original implementation used software PWM with 10 levels */
+//	t++;
+//	if(t>10){t=0;}
+//	if(t<pwm_duty){adjust_valve_control1_h;} /* Set pin high */
+//	else {adjust_valve_control1_l;}           /* Set pin low */
+}
+
+/**
+ * @brief Control valve motor PWM channel 2 (typically clockwise)
+ * @param pwm_duty: PWM duty cycle (0-10, where 10=100%)
+ * @details Currently disabled - would generate PWM on channel 2
+ */
+void adjust_valve_pwm2_control(u8 pwm_duty)
+{
+	/* Currently disabled */
+	/* Original implementation used software PWM with 10 levels */
+//	t++;
+//	if(t>10){t=0;}
+//	if(t<pwm_duty){adjust_valve_control2_h;} /* Set pin high */
+//	else {adjust_valve_control2_l;}           /* Set pin low */
+}
+
+/**
+ * @brief Stop valve motor movement
+ * @details Disables both PWM channels to stop motor
+ */
+void adjust_valve_stop(void)
+{
+	/* Currently disabled */
+	/* Would set timer compare values to 0 to stop motor */
+//	__HAL_TIM_SetCompare(&htim1, TIM_CHANNEL_1, 0);
+//	__HAL_TIM_SetCompare(&htim17, TIM_CHANNEL_1, 0);
+}
+
+/**
+ * @brief Rotate valve clockwise (calibration/opening)
+ * @param pwm_duty: PWM duty cycle for motor speed
+ * @details Used during calibration to move valve to maximum position
+ */
+void adjust_valve_cw(u8 pwm_duty)
+{
+	/* Currently disabled */
+	/* Would run motor clockwise by setting only channel 2 PWM */
+//	__HAL_TIM_SetCompare(&htim1, TIM_CHANNEL_1,  0);        /* Channel 1 off */
+//	__HAL_TIM_SetCompare(&htim17, TIM_CHANNEL_1, pwm_duty); /* Channel 2 active */
+}
+
+/**
+ * @brief Reset valve position to maximum (calibration routine)
+ * @details Moves valve to fully open position using limit switch feedback
+ */
+void Adjust_Valve_Reset(void)
+{
+	/* Currently disabled */
+	/* Original implementation:
+	 * - Check if valve reached maximum position (limit switch)
+	 * - If yes: stop motor and set position to max
+	 * - If no: continue rotating clockwise at max speed
+	 */
+//	if(adjust_valve_max_flag==0)                            /* At maximum position */
+//	{
+//		adjust_valve_stop();                                /* Stop motor */
+//		ResetFlag=0;
+//		ResetFlag1=0;
+//		system_data.adjust_valve_position_value=adjust_valve_position_max;
+//		system_data.adjust_valve_position_set=adjust_valve_position_max;
+//	}
+//	else                                                    /* Not at maximum yet */
+//	{
+//		adjust_valve_cw(adjust_mot_speed_max);             /* Continue opening */
+//	}
+}
+
+/**
+ * @brief Initialize valve - calibrate to maximum position
+ * @details Runs calibration sequence to find valve maximum position
+ *          Moves valve clockwise until limit switch is triggered
+ */
+void adjust_valve_init(void)
+{
+	/* Currently disabled */
+	/* Original implementation:
+	 * - Loop up to 1000 iterations with 10ms delay each (10 seconds max)
+	 * - Rotate clockwise until limit switch detected
+	 * - Set position to maximum when limit reached
+	 * - If timeout occurs, trigger error state
+	 */
+//	uint16_t i;
+//	for(i=0;i<1000;i++)                                     /* Max 10 seconds */
+//	{
+//		if(adjust_valve_max_flag==0)                        /* Limit switch triggered */
+//		{
+//			adjust_valve_stop();                            /* Stop motor */
+//			system_data.adjust_valve_position_value=adjust_valve_position_max;
+//			system_data.adjust_valve_position_set=adjust_valve_position_max;
+//			i=1000;                                         /* Exit loop */
+//		}
+//		else                                                /* Continue moving */
+//		{
+//			adjust_valve_cw(adjust_mot_speed_max);         /* Rotate clockwise */
+//		}
+//		HAL_Delay(10);                                      /* 10ms delay */
+//	}
+//	if(i!=1001)                                             /* Timeout occurred */
+//	{
+//		work_process=warning;
+//		SystemErrState=ErrHot;                              /* Set error state */
+//	}
+}
+
+/**
+ * @brief Control valve motor with direction and position limits
+ * @param pwm_duty: PWM duty cycle (0-10)
+ * @param dir: Direction (1=clockwise/open, 0=counter-clockwise/close)
+ * @param set_position: Target position to stop at (0-163)
+ * @details Controls motor with limit switch protection and position tracking
+ */
+void adjust_valve_control(u8 pwm_duty, u8 dir, u16 set_position)
+{
+	/* Currently disabled */
+	/* Original implementation:
+	 * - If direction is clockwise (opening):
+	 *   - Check if maximum limit reached
+	 *   - Stop if at set_position or limit
+	 *   - Otherwise run motor clockwise
+	 * - If direction is counter-clockwise (closing):
+	 *   - Check if minimum limit reached
+	 *   - Stop if at set_position or limit
+	 *   - Otherwise run motor counter-clockwise
+	 */
+//	if(dir)                                                 /* Clockwise (open) */
+//	{
+//		if(adjust_valve_max_flag==0)                        /* At max position (163) */
+//		{
+//			adjust_valve_stop();
+//			system_data.adjust_valve_position_value = adjust_valve_position_max;
+//		}
+//		else
+//		{
+//			if(system_data.adjust_valve_position_value==set_position)
+//			{
+//				adjust_valve_stop();                        /* Reached target */
+//			}
+//			else
+//			{
+//				AdjustMotRun(dir, pwm_duty);                /* Continue moving */
+//				if(pwm_duty==0){t = 0;}
+//			}
+//		}
+//	}
+//	else                                                    /* Counter-clockwise (close) */
+//	{
+//		if(adjust_valve_min_flag==0)                        /* At min position (0) */
+//		{
+//			adjust_valve_stop();
+//			system_data.adjust_valve_position_value=0;
+//		}
+//		else
+//		{
+//			if(system_data.adjust_valve_position_value==set_position)
+//			{
+//				adjust_valve_stop();                        /* Reached target */
+//			}
+//			else
+//			{
+//				AdjustMotRun(dir, pwm_duty);                /* Continue moving */
+//				if(pwm_duty==0){t = 0;}
+//			}
+//		}
+//	}
+}
+
+/**
+ * @brief Run adjust motor in specified direction and speed
+ * @param dir: Direction (1=clockwise, 0=counter-clockwise)
+ * @param mot_speed: Motor speed PWM value
+ * @details Sets PWM channels based on direction and updates run state
+ */
+void AdjustMotRun(u8 dir, u8 mot_speed)
+{
+	/* Currently disabled */
+	/* Original implementation:
+	 * - If clockwise: enable channel 2, disable channel 1, set state=2
+	 * - If counter-clockwise: enable channel 1, disable channel 2, set state=1
+	 */
+//	if(dir)                                                 /* Clockwise */
+//	{
+//		system_data.adjust_valve_run_state=2;
+//		__HAL_TIM_SetCompare(&htim1, TIM_CHANNEL_1, 0);
+//		__HAL_TIM_SetCompare(&htim17, TIM_CHANNEL_1, mot_speed);
+//	}
+//	else                                                    /* Counter-clockwise */
+//	{
+//		system_data.adjust_valve_run_state=1;
+//		__HAL_TIM_SetCompare(&htim1, TIM_CHANNEL_1, mot_speed);
+//		__HAL_TIM_SetCompare(&htim17, TIM_CHANNEL_1, 0);
+//	}
+}
+
+/**
+ * @brief Set valve to specific opening value (main control function)
+ * @param value: Valve opening position (0-163, where 45=minimum, 163=maximum)
+ * @details Compares target with current position and moves valve accordingly
+ */
+void adjust_valve_open_value(uint16_t value)
+{
+	/* Open valve if target is greater than current position */
+	if(value > system_data.adjust_valve_position_value)
+	{
+		adjust_valve_control(adjust_mot_speed_percent, adjust_mot_dir_cw, value);  /* Increase opening */
+	}
+	/* Close valve if target is less than current position */
+	else if(value < system_data.adjust_valve_position_value)
+	{
+		adjust_valve_control(adjust_mot_speed_percent, adjust_mot_dir_ccw, value); /* Decrease opening */
+	}
+	/* Stop if already at target position */
+	else
+	{
+		adjust_valve_stop();
+	}
+}
+
+/**
+ * @brief Valve position feedback detection interrupt service routine
+ * @details Updates valve position counter based on motor run state and direction
+ *          Should be called periodically to track valve position
+ */
+void adjust_valve_feedback_detect(void)
+{
+	/* If valve hasn't reached target position yet */
+	if(system_data.adjust_valve_position_value != system_data.adjust_valve_position_set)
+	{
+		/* Motor running clockwise (opening) */
+		if(system_data.adjust_valve_run_state == 2)
+		{
+			DierctorFlag = 1;                               /* Set direction flag */
+			system_data.adjust_valve_position_value++;      /* Increment position */
+		}
+		/* Motor running counter-clockwise (closing) */
+		else if(system_data.adjust_valve_run_state == 1)
+		{
+			DierctorFlag = 0;                               /* Clear direction flag */
+			if(system_data.adjust_valve_position_value > 0)
+			{
+				system_data.adjust_valve_position_value--;  /* Decrement position */
+			}
+		}
+	}
+	/* Motor is stopped but position may still need adjustment */
+	else if(system_data.adjust_valve_run_state == 0)
+	{
+		/* Continue counting based on last direction (motor inertia compensation) */
+		if(DierctorFlag)                                    /* Was moving clockwise */
+		{
+			system_data.adjust_valve_position_value++;
+		}
+		else                                                /* Was moving counter-clockwise */
+		{
+			if(system_data.adjust_valve_position_value > 0)
+				system_data.adjust_valve_position_value--;
+		}
+	}
+}
